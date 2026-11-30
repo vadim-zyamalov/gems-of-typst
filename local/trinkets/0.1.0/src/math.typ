@@ -28,6 +28,8 @@
 #let Re = math.op([Re])
 #let Im = math.op([Im])
 
+#let WN(m, s) = [$"WN"(#m, #s)$]
+
 #let trinkets = doc => {
   set-num(decimal-separator: ",")
   show sym.lt.eq: sym.lt.eq.slant
