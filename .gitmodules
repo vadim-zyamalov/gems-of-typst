@@ -1,3 +1,4 @@
-[submodule "local/altacv/1.8.0"]
-	path = local/altacv/1.8.0
-	url = https://github.com/smur89/alta-typst
+[submodule "local/diatypst/1.10.1"]
+	path = local/diatypst/1.10.1
+	url = git@github.com:vadim-zyamalov/diatypst.git
+	branch = numbering
