@@ -1,4 +1,4 @@
-[submodule "local/diatypst/0.10.1"]
-	path = local/diatypst/0.10.1
+[submodule "local/diatypst/0.11.0"]
+	path = local/diatypst/0.11.0
 	url = git@github.com:vadim-zyamalov/diatypst.git
-	branch = numbering
+	branch = chapter-headings
