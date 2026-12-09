@@ -138,20 +138,20 @@
   "я",
 )
 
-#let asbuk(number) = {
+#let asbuk(number, lower: true) = {
   let result = ""
   while number > 0 {
     result = asbuk-list.at(calc.rem(number - 1, 28)) + result
     number = calc.floor(number / 28)
   }
-  return result
+  return if lower { result } else { upper(result) }
 }
 
-#let asbuk-num(..n, ref: false) = {
+#let asbuk-num(..n, ref: false, lower: true) = {
   n = n.pos()
   let level = n.len()
   if level == 1 {
-    (if ref { "(" } else { "" }) + asbuk(n.at(0)) + ")"
+    (if ref { "(" } else { "" }) + asbuk(n.at(0), lower: lower) + ")"
   } else if level == 2 {
     numbering("1.a.", ..n.slice(1))
   } else {
