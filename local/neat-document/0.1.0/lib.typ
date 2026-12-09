@@ -18,6 +18,7 @@
     return result
   },
 ) = {
+  counter(heading).update(0)
   set heading(numbering: numbering, supplement: supplement)
   body
 }
