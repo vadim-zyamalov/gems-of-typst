@@ -5,3 +5,6 @@
 [submodule "local/bookly/5.3.2"]
 	path = local/bookly/5.3.2
 	url = git@github.com:vadim-zyamalov/bookly.git
+[submodule "local/beautitled/0.5.0"]
+	path = local/beautitled/0.5.0
+	url = https://github.com/nathan-ed/typst-package-beautitled.git
