@@ -1,0 +1,9 @@
+[package]
+name = "bookly-fan"
+version = "0.1.0"
+authors = ["Vadim Zyamalov, originally Mathieu Aucejo and contributors"]
+license = "MIT"
+description = "A fork of fancy theme of bookly."
+entrypoint = "lib.typ"
+categories = ["book", "model"]
+repository = "https://github.com/maucejo/bookly"
