@@ -1,7 +1,7 @@
 #import "@preview/hydra:0.6.3": hydra
 #import "@preview/parize:0.2.1": par-indent
 #import "@preview/breather:0.1.0": breathe
-#import "@preview/equate:0.3.3": equate
+#import "@preview/equate:0.3.4": equate
 #import "@local/trinkets:0.1.0": *
 
 #let std-margin = (top: 2cm, bottom: 2cm, inside: 3cm, outside: 1cm)
@@ -159,9 +159,6 @@
     link(el.location(), counter(math.equation).display(at: el.location()))
   }
 
-  // То же самое, но для формул, нумерованных пакетом equate.
-  // Это нужно делать специально, так как equate заново пересобирает все формулы,
-  // в том числе и ссылки на них.
   // https://github.com/EpicEricEE/typst-equate/issues/11#issuecomment-2633709934
   set math.equation(supplement: none, numbering: (..nums) => numbering("(1)", ..nums))
 
