@@ -1,5 +1,5 @@
 #import "@local/numberingx:0.0.1": formatter
-#import "@preview/bookly:5.3.1": *
+#import "@local/bookly:5.3.2": *
 
 #let fancy-x-theme(colors: default-colors, it) = {
   // Headings
@@ -20,9 +20,13 @@
     })
 
     if it.numbering != none {
+      let numbering-head(..n) = context {
+        let num = if not states.isappendix.get() { "1" } else { formatter("{upper-russian}") }
+        numbering(num, ..n)
+      }
       v(5em)
       block[
-        #text(counter(heading).display(formatter("{upper-russian}")), size: 4em, fill: colors.primary)
+        #text(counter(heading).display(numbering-head), size: 4em, fill: colors.primary)
         #v(-3em)
         #text(underline(it.body), size: 1.5em)
       ]
@@ -61,8 +65,8 @@
   }
 
   // Lists
-  set list(marker: [#text(fill:colors.primary, size: 1.1em)[#sym.bullet]])
-  set enum(numbering: n => text(fill:colors.primary)[#n.])
+  set list(marker: [#text(fill: colors.primary, size: 1.1em)[#sym.bullet]])
+  set enum(numbering: n => text(fill: colors.primary)[#n.])
 
   // Footnotes
   set footnote.entry(separator: line(length: 30% + 0pt, stroke: 1pt + colors.secondary))
@@ -85,14 +89,16 @@
 
   // Tables
   show table.cell.where(y: 0): set text(weight: "bold", fill: white)
-    set table(
-    fill: (_, y) => if y == 0 {colors.primary} else if calc.odd(y) { colors.secondary.lighten(60%)},
+  set table(
+    fill: (_, y) => if y == 0 { colors.primary } else if calc.odd(y) { colors.secondary.lighten(60%) },
     stroke: (x, y) => (
-      left: if x == 0 or y > 0 { (thickness: 1pt, paint: colors.secondary) } else { (thickness: 1pt, paint: colors.primary) },
+      left: if x == 0 or y > 0 { (thickness: 1pt, paint: colors.secondary) } else {
+        (thickness: 1pt, paint: colors.primary)
+      },
       right: (thickness: 1pt, paint: colors.secondary),
       top: if y <= 1 { (thickness: 1pt, paint: colors.secondary) } else { 0pt },
       bottom: (thickness: 1pt, paint: colors.secondary),
-    )
+    ),
   )
 
   // Outline
@@ -107,7 +113,7 @@
         block(above: 1.25em, below: 0em)
         v(0.5em)
         item = [#text([*#number*], fill: colors.primary) *#it.inner()*]
-      } else if it.level == 2{
+      } else if it.level == 2 {
         block(above: 1em, below: 0em)
         item = [#h(1em) #text([#number], fill: colors.primary) #it.inner()]
       } else {
@@ -159,7 +165,7 @@
 
   set page(
     header: page-header,
-    footer: page-footer
+    footer: page-footer,
   )
 
   it
@@ -171,22 +177,21 @@
     columns: 2,
     align: (left + horizon, right + horizon),
     column-gutter: 0.5em,
-    [#color-svg("resources/images/icons/" + icon + ".svg", white)],
-    [#title]
+    [#color-svg("resources/images/icons/" + icon + ".svg", white)], [#title],
   ),
   title-style: (
     boxed-style: (
-      anchor: (x: left, y: horizon)
-    )
+      anchor: (x: left, y: horizon),
+    ),
   ),
   frame: (
     title-color: color,
     border-color: color,
     body-color: color.lighten(90%),
-    thickness: 1pt
+    thickness: 1pt,
   ),
   align: center,
-  breakable: breakable
+  breakable: breakable,
 )[
   #body
   #v(0.5em)
@@ -198,13 +203,13 @@
   set page(
     header: none,
     footer: none,
-    numbering: none
+    numbering: none,
   )
 
   set align(center + horizon)
 
   if states.open-right-part.get() {
-    pagebreak(weak: true, to:"odd")
+    pagebreak(weak: true, to: "odd")
   }
 
   let top-length = 80%
@@ -234,7 +239,7 @@
       title
     }
     #v(1em)
-    #box[#text(fill:states.colors.get().primary)[#content]]
+    #box[#text(fill: states.colors.get().primary)[#content]]
   ]
 }
 
@@ -255,6 +260,17 @@
   miniline
 }
 
-#let fancy-x-boxeq(body) = context _boxeq(stroke: 1pt + states.colors.get().boxeq.darken(35%), fill: states.colors.get().boxeq, radius: 5pt, body)
+#let fancy-x-boxeq(body) = context _boxeq(
+  stroke: 1pt + states.colors.get().boxeq.darken(35%),
+  fill: states.colors.get().boxeq,
+  radius: 5pt,
+  body,
+)
 
-#let fancy-x = (theme: fancy-x-theme, part: fancy-x-part, minitoc: fancy-x-minitoc, custom-box: fancy-x-custom-box, boxeq: fancy-x-boxeq)
+#let fancy-x = (
+  theme: fancy-x-theme,
+  part: fancy-x-part,
+  minitoc: fancy-x-minitoc,
+  custom-box: fancy-x-custom-box,
+  boxeq: fancy-x-boxeq,
+)
