@@ -1,4 +1,4 @@
-#import "@local/numberingx:0.0.1": formatter
+#import "@local/numberingx:0.0.2": formatter
 #import "@local/bookly:5.3.2": *
 
 #let pretty-x-theme(colors: default-colors, it) = {

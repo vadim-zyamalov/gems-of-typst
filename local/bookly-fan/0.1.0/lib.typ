@@ -1,5 +1,5 @@
 #import "@local/bookly:5.3.2": *
-#import "@local/numberingx:0.0.1": formatter
+#import "@local/numberingx:0.0.2": formatter
 #import "@preview/subpar:0.2.2"
 
 #import "themes/classic-x.typ": classic-x
