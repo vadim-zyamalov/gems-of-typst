@@ -5,11 +5,7 @@
 [submodule "local/bookly/5.3.2"]
 	path = local/bookly/5.3.2
 	url = git@github.com:vadim-zyamalov/bookly.git
-[submodule "local/beautitled/0.5.0"]
-	path = local/beautitled/0.5.0
-	url = git@github.com:vadim-zyamalov/typst-package-beautitled.git
-	branch = sticky-headings
-[submodule "local/numberingx/0.0.1"]
-	path = local/numberingx/0.0.1
+[submodule "local/numberingx/0.0.2"]
+	path = local/numberingx/0.0.2
 	url = git@github.com:vadim-zyamalov/numberingx.git
 	branch = typst-update
