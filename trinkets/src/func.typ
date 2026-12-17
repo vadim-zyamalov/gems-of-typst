@@ -65,7 +65,7 @@
 
 // Данный код позволяет игнорировать underbrace при определении высоты скобок
 // https://forum.typst.app/t/how-to-recreate-latex-smash-and-vphantom-in-typst-math/8413/3
-// Значение параметра `delim` должно быть преваряться #, дабы typst не интерпретировал его как часть формулы,
+// Значение параметра `delim` должно быть предваряться #, дабы typst не интерпретировал его как часть формулы,
 // ибо это за него будем делать мы.
 #let autolr(eq, delim: ("(", ")")) = context {
   let ld = symbol(delim.at(0))
@@ -83,78 +83,22 @@
 // Это нужно чтобы:
 // а) чтобы ссылки на формулы работали (в typst ссылки без номера не работают),
 // б) чтобы можно было нумеровать конкретные формулы.
+// Если в проекте используется пакет equate, то эта функция не нужна.
 #let eqnum(eq, numbering: "(1)") = math.equation(
   block: true,
   numbering: numbering,
   eq,
 )
 
-#let to-string(it) = {
-  if type(it) == str {
-    it
-  } else if type(it) != content {
-    str(it)
-  } else if it.has("text") {
-    it.text
-  } else if it.has("children") {
-    it.children.map(to-string).join()
-  } else if it.has("body") {
-    to-string(it.body)
-  } else if it == [ ] {
-    " "
-  }
-}
+// Функция которая:
+// - ничего не делает, если ярлык в ссылке действителен,
+// - заменяет ссылку на fallback, если объекта с таким ярлыком в документе нет.
+#let refuse-fallback = it => text(fill: red, weight: "bold")[@#str(it.target)]
 
-// Использование русского алфавита для нумерованых списков.
-// https://github.com/typst-gost/modern-g7-32/blob/main/src/utils.typ#L125
-#let asbuk-list = (
-  "а",
-  "б",
-  "в",
-  "г",
-  "д",
-  "е",
-  "ж",
-  "з",
-  "и",
-  "к",
-  "л",
-  "м",
-  "н",
-  "о",
-  "п",
-  "р",
-  "с",
-  "т",
-  "у",
-  "ф",
-  "х",
-  "ц",
-  "ч",
-  "ш",
-  "щ",
-  "э",
-  "ю",
-  "я",
-)
-
-#let asbuk(number, lower: true) = {
-  let result = ""
-  while number > 0 {
-    result = asbuk-list.at(calc.rem(number - 1, 28)) + result
-    number = calc.floor(number / 28)
+#let refuse(fb: refuse-fallback, body) = {
+  show ref: it => {
+    if query(it.target) == () { if type(fb) == str { fb } else { fb(it) } } else { it }
   }
-  return if lower { result } else { upper(result) }
-}
 
-#let asbuk-num(..n, ref: false, lower: true) = {
-  n = n.pos()
-  let level = n.len()
-  if level == 1 {
-    (if ref { "(" } else { "" }) + asbuk(n.at(0), lower: lower) + ")"
-  } else if level == 2 {
-    numbering("1.a.", ..n.slice(1))
-  } else {
-    numbering("1.a.", ..n)
-  }
+  body
 }

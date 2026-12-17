@@ -1,0 +1,10 @@
+[package]
+name = "neatballs"
+version = "0.1.0"
+entrypoint = "main.typ"
+authors = ["Vadim Zyamalov"]
+license = "Unlicense"
+description = "Simple document layouts satisfying my personal requiremens."
+repository = "https://github.com/vadim-zyamalov/gems-of-typst"
+
+[tool]

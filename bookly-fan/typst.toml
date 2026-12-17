@@ -1,0 +1,13 @@
+[package]
+name = "bookly-fan"
+version = "0.1.0"
+entrypoint = "main.typ"
+authors = [
+    "Vadim Zyamalov",
+    " originally Mathieu Aucejo and contributors",
+]
+license = "MIT"
+description = "Fork of bookly themes to use numberingx."
+repository = "https://github.com/vadim-zyamalov/gems-of-typst"
+
+[tool]

@@ -3,7 +3,6 @@
 #import "@preview/breather:0.1.0": breathe
 #import "@preview/equate:0.3.4": equate
 #import "@local/trinkets:0.1.0": *
-#import "@local/refuse:0.1.0": *
 
 #let std-margin = (top: 2cm, bottom: 2cm, inside: 3cm, outside: 1cm)
 
